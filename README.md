@@ -1,5 +1,7 @@
 # lmcode Go shop sample
 
+Documentation: [Quick reference](https://www.lmctl.com/tools/lmcode-go-sample/) | [LLM skill](https://www.lmctl.com/tools/lmcode-go-sample/skill.html) | [Guide](https://www.lmctl.com/tools/lmcode-go-sample/guide.html) | [Reference](https://www.lmctl.com/tools/lmcode-go-sample/reference.html)
+
 **Agent entry point:** this is a complete Go host for lmcode bytecode, not an
 interpreter. Start with [host.go](host.go) for domain objects and registry
 callbacks, then [main.go](main.go) for the CLI protocol. It uses the public
@@ -12,7 +14,6 @@ Use Go 1.26, Python 3, Node 24 and Bash. Build lmscript from current mono
 main with opaque program and builder support, then set `LMSCRIPT_BIN` to its
 `lmscript/bin/lmscript`. Run `./test.sh` with that compiler. No global install
 is required.
-
 
 ## Write a host in ten steps
 
@@ -110,7 +111,6 @@ The SDK uses the repository's existing Go-module pin: update with
 `go get github.com/lmctl-ai/lmcode-go@REVIEWED_COMMIT`, then `go mod tidy`
 and `go mod verify`. Do not add a competing vendor or sdk.lock mechanism.
 Run `./test.sh` after setting `LMSCRIPT_BIN` as above.
-
 
 ## lmscript tests and automatic releases
 
