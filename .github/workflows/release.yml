@@ -41,6 +41,8 @@ jobs:
         run: npm install -g @lmctl-ai/lmctl
       - name: Build and test
         run: |
+          # Python subprocess cannot resolve the npm .cmd shim by bare name on Windows.
+          if [[ "$RUNNER_OS" == Windows ]]; then export LMSCRIPT_BIN="$(cygpath -w "$(command -v lmscript.cmd)")"; fi
           lmscript test.lms
           [[ "$(build/lmcode-go-sample --version | tr -d '\r')" == "lmcode-go-sample $SAMPLE_VERSION" ]]
           mkdir -p dist
